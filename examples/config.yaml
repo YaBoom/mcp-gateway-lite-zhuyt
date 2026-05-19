@@ -1,0 +1,72 @@
+# MCP Gateway Lite Configuration
+# ================================
+
+# Gateway basic settings
+name: "MCP Gateway Lite"
+host: "0.0.0.0"
+port: 8000
+debug: false
+
+# MCP Servers Configuration
+servers:
+  github-server:
+    name: "github-server"
+    url: "http://localhost:3001"
+    transport: "http"
+    enabled: true
+    timeout: 30
+    max_retries: 3
+    headers:
+      X-Custom-Header: "value"
+  
+  slack-server:
+    name: "slack-server"
+    url: "http://localhost:3002"
+    transport: "http"
+    enabled: true
+    timeout: 30
+  
+  filesystem-server:
+    name: "filesystem-server"
+    url: "/usr/local/bin/mcp-filesystem"
+    transport: "stdio"
+    enabled: true
+    env:
+      ALLOWED_DIRECTORIES: "/home/user/documents"
+
+# Authentication Configuration
+auth:
+  enabled: true
+  jwt_secret: "change-this-in-production-use-strong-secret"
+  jwt_algorithm: "HS256"
+  access_token_expire_minutes: 60
+  api_keys:
+    admin_key:
+      - "read"
+      - "write"
+      - "admin"
+    readonly_key:
+      - "read"
+
+# Monitoring Configuration
+monitor:
+  enabled: true
+  metrics_port: 9090
+  log_level: "INFO"
+  log_format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  track_request_latency: true
+  track_error_rates: true
+
+# Audit Logging Configuration
+audit:
+  enabled: true
+  storage: "sqlite"
+  database_path: "audit.db"
+  retention_days: 90
+  log_requests: true
+  log_responses: false
+
+# Rate Limiting
+rate_limit_enabled: true
+rate_limit_requests: 100
+rate_limit_period: 60
